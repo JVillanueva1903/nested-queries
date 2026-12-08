@@ -1,11 +1,12 @@
-#Question:
-1.What is the product name(s) of the most expensive products? HINT: Find the
-max price in a subquery and then use that value to find products whose price
-equals that value.
+#Question: 1. What is the product name(s) of the most expensive products? HINT: Find the max price in a subquery and then use that value to find products whose price equals that value.
+SELECT ProductName, UnitPrice
+FROM Products
+WHERE UnitPrice = (
+    SELECT MAX(UnitPrice)
+    FROM Products
+);
 
-2. What is the order id, shipping name and shipping address of all orders shipped via
-"Federal Shipping"? HINT: Find the shipper id of "Federal Shipping" in a subquery
-and then use that value to find the orders that used that shipper.
+#Question 2. What is the order id, shipping name and shipping address of all orders shipped via "Federal Shipping"? HINT: Find the shipper id of "Federal Shipping" in a subquery and then use that value to find the orders that used that shipper.
 
 3. What are the order ids of the orders that ordered "Sasquatch Ale"? HINT: Find
 the product id of "Sasquatch Ale" in a subquery and then use that value to find
